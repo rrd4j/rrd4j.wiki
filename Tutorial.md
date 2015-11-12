@@ -105,8 +105,8 @@ rrdtool create test.rrd \
 (So enter: `rrdtool create test.rrd --start 920804400 DS ...`)
 
 > In RRD4J:
-```
 
+```
 RrdDef rrdDef = new RrdDef("./test.rrd");
 rrdDef.setStartTime(920804400L);
 rrdDef.addDatasource("speed", DsType.COUNTER, 600, Double.NaN, Double.NaN);
@@ -161,6 +161,7 @@ This reads: update our test database with the following numbers
 etcetera.
 
 > In RRD4J:
+
 ```java
 
 RrdDb rrdDb = new RrdDb("./test.rrd");
@@ -212,6 +213,7 @@ It should return the following output:
 If it doesn't, something may be wrong. Perhaps your OS will print “NaN” in a different form. It represents “Not A Number”. If your OS writes “U” or “UNKN” or something similar that's okay. If something else is wrong, it will probably be due to an error you made (assuming that my tutorial is correct of course :-). In that case: delete the database and try again.
 
 > The following RRD4J code prints the same values to stdout:
+
 ```java
 
 RrdDb rrdDb = new RrdDb("./test.rrd");
@@ -237,6 +239,7 @@ This will create `speed.gif` which starts at 12:00 and ends at 13:00. There is a
 You'll notice that the start of the graph is not at 12:00 but at 12:05 and this is because we have insufficient data to tell the average before that time. This will only happen when you miss some samples, this will not happen a lot, hopefully.
 
 > The following RRD4J code:
+
 ```java
 
 RrdGraphDef graphDef = new RrdGraphDef();
@@ -263,6 +266,7 @@ The colors are built up from red, green and blue. For each of the components, yo
  gray #555555 (one third of all components)
 ```
 > RRD4J uses `java.awt.Color` class to represent colors:
+
 ```
  red Color.RED
  green Color.GREEN
@@ -293,6 +297,7 @@ rrdtool graph speed2.gif \
 After viewing this GIF, you notice the 'm' has disappeared. This it what the correct result would be. Also, a label has been added to the image. Apart from the things mentioned above, the GIF should be the same.
 
 > The following RRD4J code:
+
 ```java
 
 RrdGraphDef graphDef = new RrdGraphDef();
@@ -342,6 +347,7 @@ rrdtool graph speed3.gif \
 This looks much better. Speed in km/h and even an extra line with the maximum allowed speed (on the road I travel at). I also changed the colors used to display speed and changed it from a line into an area.
 
 > The following RRD4J code:
+
 ```java
 
 RrdGraphDef graphDef = new RrdGraphDef();
@@ -391,6 +397,7 @@ rrdtool graph speed4.gif \
         STACK:over#FF0000:"Over speed"
 ```
 > The following RRD4J code:
+
 ```java
 
 RrdGraphDef graphDef = new RrdGraphDef();
@@ -552,6 +559,7 @@ rrdtool create myrouter.rrd \
         RRA:MAX:0.5:288:797
 ```
 > In RRD4J:
+
 ```java
 
 RrdDef rrdDef = new RrdDef("./myrouter.rrd");
@@ -569,6 +577,7 @@ RrdDb rrdDb = new RrdDb(rrdDef);
 rrdDb.close();
 ```
 > ...or even:
+
 ```java
 
 RrdDef rrdDef = new RrdDef("./myrouter.rrd");
@@ -610,6 +619,7 @@ rrdtool graph myrouter-day.gif --start -86400 \
         LINE1:outoctets#0000FF:"Out traffic"
 ```
 > In RRD4J:
+
 ```
 RrdGraphDef graphDef = new RrdGraphDef();
 long endTime = Util.getTime();
@@ -695,6 +705,7 @@ Let's try them all:
  DEF:lined=all.rrd:d:AVERAGE LINE3:lined#000000:"Line D"
 ```
 > The following RRD4J code:
+
 ```java
 
 RrdDef rrdDef = new RrdDef("./all.rrd");
