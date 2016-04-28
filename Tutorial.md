@@ -246,7 +246,7 @@ RrdGraphDef graphDef = new RrdGraphDef();
 graphDef.setTimeSpan(920804400L, 920808000L);
 graphDef.datasource("myspeed", "./test.rrd", "speed", ConsolFun.AVERAGE);
 graphDef.line("myspeed", new Color(0xFF, 0, 0), null, 2);
-graphDef.setFilename("./speed.ig");
+graphDef.setFilename("./speed.gif");
 RrdGraph graph = new RrdGraph(graphDef);
 BufferedImage bi = new BufferedImage(100,100,BufferedImage.TYPE_INT_RGB);
 graph.render(bi.getGraphics());
@@ -307,7 +307,7 @@ graphDef.datasource("myspeed", "./test.rrd", "speed", ConsolFun.AVERAGE);
 graphDef.datasource("realspeed", "myspeed,1000,*");
 graphDef.line("realspeed", new Color(0xFF, 0, 0), null, 2);
 graphDef.setFilename("./speed2.gif");
-graph = new RrdGraph(graphDef);
+RrdGraph graph = new RrdGraph(graphDef);
 BufferedImage bi = new BufferedImage(100,100,BufferedImage.TYPE_INT_RGB);
 graph.render(bi.getGraphics());
 ```
