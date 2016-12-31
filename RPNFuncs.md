@@ -1,5 +1,6 @@
 This is a list of RPN operators known in RRD4. One can have more informations at the [rrdtool help page](http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html).
 # Boolean operators #
+They return 1 for true value, 0 otherwise.
   * LE
   * LT
   * GE
@@ -7,7 +8,8 @@ This is a list of RPN operators known in RRD4. One can have more informations at
   * EQ
   * NE
   * IF
-  * UN: Return true if the popped element is NaN
+  * UN: Return true if the popped element is NaN.
+  * ISINF: Return true if the popped element is infinite, as tested by Double.isInfinite.
 
 # Logical operators #
 The logical operators use the value of the stack as a logical value (0 being false). They return 0 as false and 1 as true.
@@ -22,6 +24,7 @@ The logical operators use the value of the stack as a logical value (0 being fal
 
 # Arithmetics #
   * +
+  * ADDNAN, make a addition, ignoring NaN value
   * -
   * /
   * `*`
@@ -46,7 +49,7 @@ Some rounding functions
 # Constant #
   * PI: π
   * E: _e_
-  * UNKN: Pushes an unknown value on the stack.
+  * UNKN: Pushes an unknown (NaN) value on the stack.
 
 # Special values #
   * INF
@@ -55,10 +58,12 @@ Some rounding functions
   * RANDOM: Return an random number between 0 and 1
   * RND: Pop one element (count) from the stack. Return a random number between 0 and element – 1.
   * STEP: return the time stop from the datasource.
+  * COUNT.
 
 # Time #
   * NOW: Pushes the current time on the stack.
   * TIME: Pushes the time the currently processed value was taken at onto the stack.
+  * LTIME.
 The following functions pop one elements from the stack, it set a date using it as an epoch timein seconds and return the corresponding calendar field.
   * YEAR
   * MONTH, in the range [1,12]
@@ -73,17 +78,11 @@ The following functions pop one elements from the stack, it set a date using it 
   * POP
   * EXC
 
-# TODO #
-
-While most RPN functions are supported, the following are still left for use to implement.
-
-  * ADDNAN
+# Set Operations #
+  * SORT
+  * REV
   * AVG
-  * ISINF
-  * LTIME
+  * TREND
+  * TREDNAN
   * PREDICT
   * PREDICTSIGMA
-  * REV
-  * SORT
-  * TREDNAN
-  * TREND
