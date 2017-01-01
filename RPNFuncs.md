@@ -20,6 +20,8 @@ The logical operators use the value of the stack as a logical value (0 being fal
 # Comparing values #
   * MAX
   * MIN
+  * MAXNAN
+  * MINNAN
   * LIMIT
 
 # Arithmetics #
