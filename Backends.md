@@ -21,3 +21,9 @@ Factory classes are used to create concrete `RrdBackend` implementations. Each f
 
 Each backend factory is identified by its name. Constructors are provided in the `RrdDb` class to create `RrdDb` objects (RRD databases) backed with a specific backend.
 See javadoc for `RrdBackend` to find out how to create your custom backends.
+
+# Using a custom backend #
+
+Any implementation of `RrdBackend` can be used directly  when creating or opening a Rrdb.  It's not mandatory to register it, unless if access by name is needed, like:
+
+    RrdDb db = new RrdDb(path, RrdBackendFactory.getFactory("BACKENDNAME"));
