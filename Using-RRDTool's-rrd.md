@@ -20,5 +20,5 @@ An simple Example use could be:
 Rrdtool's files can also be directly imported using a special RrdDb constructor:
 
     File oldrrd = ...
-    RrdDb rrd = new RrdDb("test", "rrdtool:/" + oldrrd.getPath());
+    RrdDb rrd = new RrdDb("imported", "rrdtool:/" + oldrrd.getPath());
 
