@@ -15,4 +15,10 @@ An simple Example use could be:
     DataChunk dc = db.getData(ConsolidationFunctionType.AVERAGE, start, end, step);
     gDef.datasource("ds1", dc.toPlottable("ds1"));
 
+# Importing rrdtool's rrd #
+
+Rrdtool's files can also be directly imported using a special RrdDb constructor:
+
+    File oldrrd = ...
+    RrdDb rrd = new RrdDb("test", "rrdtool:/" + oldrrd.getPath());
 
