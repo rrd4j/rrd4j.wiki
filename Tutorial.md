@@ -112,8 +112,9 @@ rrdDef.setStartTime(920804400L);
 rrdDef.addDatasource("speed", DsType.COUNTER, 600, Double.NaN, Double.NaN);
 rrdDef.addArchive(ConsolFun.AVERAGE, 0.5, 1, 24);
 rrdDef.addArchive(ConsolFun.AVERAGE, 0.5, 6, 10);
-RrdDb rrdDb = new RrdDb(rrdDef);
-rrdDb.close();
+try (RrdDb rrdDb = RrdDb.getBuilder().setRrdDef(rrdDef).build()) {
+
+};
 ```
 
 > RRD4J RRD files are slightly smaller. The file created in the example above is 616 bytes long (compared
@@ -163,25 +164,24 @@ etcetera.
 > In RRD4J:
 
 ```java
-
-RrdDb rrdDb = new RrdDb("./test.rrd");
-Sample sample = rrdDb.createSample();
-sample.setAndUpdate("920804700:12345");
-sample.setAndUpdate("920805000:12357");
-sample.setAndUpdate("920805300:12363");
-sample.setAndUpdate("920805600:12363");
-sample.setAndUpdate("920805900:12363");
-sample.setAndUpdate("920806200:12373");
-sample.setAndUpdate("920806500:12383");
-sample.setAndUpdate("920806800:12393");
-sample.setAndUpdate("920807100:12399");
-sample.setAndUpdate("920807400:12405");
-sample.setAndUpdate("920807700:12411");
-sample.setAndUpdate("920808000:12415");
-sample.setAndUpdate("920808300:12420");
-sample.setAndUpdate("920808600:12422");
-sample.setAndUpdate("920808900:12423");
-rrdDb.close();
+try (RrdDb rrdDb = RrdDb.getBuilder().setPath("./test.rrd").build()) {
+    Sample sample = rrdDb.createSample();
+    sample.setAndUpdate("920804700:12345");
+    sample.setAndUpdate("920805000:12357");
+    sample.setAndUpdate("920805300:12363");
+    sample.setAndUpdate("920805600:12363");
+    sample.setAndUpdate("920805900:12363");
+    sample.setAndUpdate("920806200:12373");
+    sample.setAndUpdate("920806500:12383");
+    sample.setAndUpdate("920806800:12393");
+    sample.setAndUpdate("920807100:12399");
+    sample.setAndUpdate("920807400:12405");
+    sample.setAndUpdate("920807700:12411");
+    sample.setAndUpdate("920808000:12415");
+    sample.setAndUpdate("920808300:12420");
+    sample.setAndUpdate("920808600:12422");
+    sample.setAndUpdate("920808900:12423");
+}
 ```
 
 As you can see, it is possible to feed more than one value into the database in one command. I had to stop at three for readability but the real maximum is OS dependent.
@@ -215,12 +215,11 @@ If it doesn't, something may be wrong. Perhaps your OS will print “NaN” in a
 > The following RRD4J code prints the same values to stdout:
 
 ```java
-
-RrdDb rrdDb = new RrdDb("./test.rrd");
-FetchRequest fetchRequest = rrdDb.createFetchRequest(ConsolFun.AVERAGE, 920804400L, 920809200L);
-FetchData fetchData = fetchRequest.fetchData();
-fetchData.dump();
-rrdDb.close();
+try (RrdDb rrdDb = RrdDb.getBuilder().setPath("./test.rrd").build()) {
+     FetchRequest fetchRequest = rrdDb.createFetchRequest(ConsolFun.AVERAGE, 920804400L, 920809200L);
+     FetchData fetchData = fetchRequest.fetchData();
+     fetchData.dump();
+}
 ```
 
 What this output represents will become clear in the rest of the tutorial.
@@ -573,8 +572,8 @@ rrdDef.addArchive(ConsolFun.MAX, 0.5, 1, 600);
 rrdDef.addArchive(ConsolFun.MAX, 0.5, 6, 700);
 rrdDef.addArchive(ConsolFun.MAX, 0.5, 24, 775);
 rrdDef.addArchive(ConsolFun.MAX, 0.5, 288, 797);
-RrdDb rrdDb = new RrdDb(rrdDef);
-rrdDb.close();
+try (RrdDb rrdDb = RrdDb.getBuilder().setRrdDef(rrdDef).build()) {
+}
 ```
 > ...or even:
 
@@ -591,8 +590,8 @@ rrdDef.addArchive("RRA:MAX:0.5:1:600");
 rrdDef.addArchive("RRA:MAX:0.5:6:700");
 rrdDef.addArchive("RRA:MAX:0.5:24:775");
 rrdDef.addArchive("RRA:MAX:0.5:288:797");
-RrdDb rrdDb = new RrdDb(rrdDef);
-rrdDb.close();
+try (RrdDb rrdDb = RrdDb.getBuilder().setRrdDef(rrdDef).build()) {
+}
 ```
 > End effect is the same, of course.
 
