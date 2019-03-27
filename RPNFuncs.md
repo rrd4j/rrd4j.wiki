@@ -35,7 +35,7 @@ The logical operators use the value of the stack as a logical value (0 being fal
   * -
   * /
   * *
-  * %
+  * % (Modulus)
   * SIN
   * COS
   * LOG
@@ -102,4 +102,3 @@ The following functions pop one elements from the stack, it set a date using it 
   * TREDNAN
   * PREDICT
   * PREDICTSIGMA
-
