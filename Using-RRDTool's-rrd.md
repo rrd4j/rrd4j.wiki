@@ -17,8 +17,8 @@ An simple Example use could be:
 
 # Importing rrdtool's rrd #
 
-Rrdtool's files can also be directly imported using a special RrdDb constructor:
+Rrdtool's files can also be directly imported using the RrdDb builder:
 
     File oldrrd = ...
-    RrdDb rrd = new RrdDb("imported.rrd", "rrdtool:/" + oldrrd.getPath());
+    RrdDb rrd = RrdDb.getBuilder().setPath("imported.rrd").setRrdToolImporter(RrdDb.PREFIX_RRDTool + oldrrd.getPath()).build();
 
